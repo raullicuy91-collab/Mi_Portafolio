@@ -1,0 +1,1254 @@
+
+/* =====================================================
+   RAÚL LICUY — PORTAFOLIO PROFESIONAL
+   Diseño moderno, elegante y responsive
+===================================================== */
+
+:root {
+    --fondo: #080d18;
+    --fondo-secundario: #101a29;
+    --tarjeta: rgba(19, 31, 47, 0.88);
+    --turquesa: #00d6b2;
+    --azul: #38bdf8;
+    --blanco: #f5f7fa;
+    --texto: #aab8c8;
+    --borde: rgba(0, 214, 178, 0.25);
+    --radio: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--blanco);
+    background: var(--fondo);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* FONDO DE PARTÍCULAS */
+
+#particles-js {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 6%;
+    background: rgba(8, 13, 24, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+    color: var(--blanco);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo::first-letter {
+    color: var(--turquesa);
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 27px;
+}
+
+.menu a {
+    position: relative;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.menu a:hover {
+    color: var(--turquesa);
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--turquesa);
+    transition: width 0.25s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* INICIO */
+
+.hero {
+    min-height: 590px;
+    padding: 120px 7% 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    max-width: 950px;
+    color: var(--blanco);
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    color: var(--turquesa);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 690px;
+    color: var(--texto);
+    font-size: 1.08rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 27px;
+    color: #06131a;
+    background: var(--turquesa);
+    border: 1px solid var(--turquesa);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    color: var(--turquesa);
+    background: transparent;
+    transform: translateY(-3px);
+}
+
+
+/* ETIQUETA PROFESIONAL */
+
+.hero-etiqueta {
+    display: inline-block;
+    padding: 7px 16px;
+    margin-bottom: 22px;
+    color: var(--turquesa);
+    background: rgba(0, 214, 178, 0.08);
+    border: 1px solid var(--borde);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* RESALTAR EL NOMBRE */
+
+.hero h1 span {
+    color: var(--turquesa);
+}
+
+/* BOTONES DE PRESENTACIÓN */
+
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-secundario {
+    color: var(--turquesa);
+    background: transparent;
+}
+
+.btn-secundario:hover {
+    color: #06131a;
+    background: var(--turquesa);
+}
+
+
+/* SECCIONES GENERALES */
+
+section:not(.hero) {
+    position: relative;
+    padding: 85px 7%;
+    text-align: center;
+}
+
+section:not(.hero) h2 {
+    color: var(--blanco);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 24px;
+    font-weight: 750;
+}
+
+section:not(.hero) > p {
+    max-width: 780px;
+    margin: 0 auto;
+    color: var(--texto);
+    font-size: 1.04rem;
+}
+
+/* HABILIDADES Y PROYECTOS */
+
+.cards {
+    max-width: 1150px;
+    margin: 38px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    min-width: 0;
+    padding: 28px 24px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--turquesa);
+    box-shadow: 0 12px 35px rgba(0, 214, 178, 0.09);
+}
+
+.card h3 {
+    color: var(--turquesa);
+    font-size: 1.3rem;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: var(--texto);
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+}
+
+.card span {
+    display: inline-block;
+    color: var(--turquesa);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* HABILIDADES: TARJETAS CENTRADAS */
+
+#habilidades .card {
+    text-align: center;
+    color: var(--blanco);
+    font-weight: 650;
+}
+
+/* CONTACTO */
+
+.social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.social a:hover {
+    color: #06131a;
+    background: var(--turquesa);
+    border-color: var(--turquesa);
+    transform: translateY(-3px);
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    position: relative;
+    padding: 25px 6%;
+    text-align: center;
+    background: rgba(8, 13, 24, 0.95);
+    border-top: 1px solid var(--borde);
+}
+
+footer p {
+    color: var(--texto);
+    font-size: 0.9rem;
+}
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+    .navbar {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .menu {
+        gap: 17px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 530px;
+    }
+}
+
+/* MÓVILES Y ANDROID / IPHONE */
+
+@media (max-width: 700px) {
+    .navbar {
+        position: relative;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 17px 16px;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .menu {
+        width: 100%;
+        gap: 10px 17px;
+        justify-content: center;
+    }
+
+    .menu a {
+        font-size: 0.83rem;
+    }
+
+    .hero {
+        min-height: 510px;
+        padding: 85px 22px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 0.96rem;
+    }
+
+    section:not(.hero) {
+        padding: 65px 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        margin-top: 28px;
+    }
+
+    .card {
+        padding: 25px 21px;
+    }
+
+    .social {
+        gap: 10px;
+    }
+
+    .social a {
+        padding: 10px 15px;
+    }
+}
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media (max-width: 380px) {
+    .menu {
+        gap: 9px 12px;
+    }
+
+    .menu a {
+        font-size: 0.76rem;
+    }
+
+    .hero {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    section:not(.hero) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* RESPETO A PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==================================
+   GALERÍA DE PROYECTOS
+================================== */
+
+.proyecto-destacado {
+    overflow: hidden;
+}
+
+.proyecto-galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    margin: 22px 0;
+}
+
+.proyecto-galeria img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 204, 0.25);
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.proyecto-galeria img:hover {
+    transform: scale(1.02);
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+@media (max-width: 600px) {
+    .proyecto-galeria img {
+        height: 170px;
+    }
+}
+
+
+/* =========================================
+   PORTAFOLIO PROFESIONAL - RAÚL LICUY
+========================================= */
+
+.seccion-proyectos {
+    padding: 90px 7%;
+}
+
+.proyectos-encabezado {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.proyectos-etiqueta,
+.proyecto-categoria {
+    color: #00d9b5;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.proyectos-encabezado h2 {
+    margin: 12px 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #f8fafc;
+}
+
+.proyectos-encabezado p {
+    color: #aab7c7;
+    line-height: 1.8;
+}
+
+/* TARJETAS */
+
+.seccion-proyectos .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.seccion-proyectos .card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 25px;
+    background: #111e2e;
+    border: 1px solid rgba(0, 217, 181, 0.28);
+    border-radius: 18px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.seccion-proyectos .card:hover {
+    transform: translateY(-6px);
+    border-color: #00d9b5;
+}
+
+.seccion-proyectos .card h3 {
+    color: #00d9b5;
+    font-size: 1.35rem;
+    margin: 14px 0;
+}
+
+.seccion-proyectos .card > p {
+    color: #aab7c7;
+    line-height: 1.8;
+    margin: 0 0 15px;
+}
+
+/* GALERÍA DE CANGRI CAPS */
+
+.proyecto-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+.proyecto-galeria img {
+    width: 100%;
+    height: 115px;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 217, 181, 0.2);
+}
+
+.proyecto-galeria img:first-child {
+    grid-column: 1 / -1;
+    height: 185px;
+}
+
+/* TECNOLOGÍAS */
+
+.proyecto-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 20px;
+}
+
+.proyecto-tecnologias span {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: rgba(0, 217, 181, 0.09);
+    border: 1px solid rgba(0, 217, 181, 0.2);
+    color: #00d9b5;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* PROYECTOS PRÓXIMOS */
+
+.proyecto-proximamente {
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px dashed rgba(0, 217, 181, 0.35);
+    border-radius: 12px;
+    background: rgba(0, 217, 181, 0.035);
+    text-align: center;
+}
+
+.proyecto-proximamente > span {
+    color: #00d9b5;
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.proyecto-proximamente p {
+    color: #aab7c7;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ESTADO */
+
+.proyecto-pie {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.proyecto-estado {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #00d9b5;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.estado-punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00d9b5;
+    flex-shrink: 0;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .seccion-proyectos .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TELÉFONOS */
+
+@media (max-width: 600px) {
+    .seccion-proyectos {
+        padding: 65px 18px;
+    }
+
+    .seccion-proyectos .cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .seccion-proyectos .card {
+        padding: 20px;
+    }
+
+    .proyecto-galeria img:first-child {
+        height: 175px;
+    }
+}
+
+
+/* =========================================
+   FOOTER PROFESIONAL
+========================================= */
+
+.footer {
+    background: #050b15;
+    border-top: 1px solid rgba(0, 217, 181, 0.3);
+    padding: 55px 7% 20px;
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.footer-marca h2 {
+    color: #f8fafc;
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.footer-marca h2 span {
+    color: #00d9b5;
+}
+
+.footer-marca p {
+    color: #f8fafc;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.footer-marca > span {
+    color: #aab7c7;
+    font-size: 0.85rem;
+}
+
+.footer h3 {
+    color: #00d9b5;
+    font-size: 1rem;
+    margin: 8px 0 18px;
+}
+
+.footer-enlaces,
+.footer-contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.footer-enlaces a,
+.footer-contacto a {
+    color: #aab7c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-enlaces a:hover,
+.footer-contacto a:hover {
+    color: #00d9b5;
+}
+
+.footer-contacto p {
+    color: #aab7c7;
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+.footer-final {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-final p {
+    color: #8290a2;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.footer-final a {
+    color: #00d9b5;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+/* TABLETS Y TELÉFONOS */
+
+@media (max-width: 700px) {
+    .footer {
+        padding: 40px 22px 20px;
+    }
+
+    .footer-contenido {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-final {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   SECCIÓN DE CONTACTO - RAÚL LICUY
+========================================= */
+
+.seccion-contacto {
+    position: relative;
+    width: 100%;
+    padding: 90px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.contacto-encabezado {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.contacto-etiqueta {
+    display: inline-block;
+    color: #00e6c3;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.contacto-encabezado h2 {
+    color: #f8fafc;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0 0 20px;
+}
+
+.contacto-encabezado p {
+    color: #aebdce;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.contacto-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    justify-content: center;
+    gap: 25px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.contacto-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px 20px;
+    background: rgba(19, 32, 49, 0.94);
+    border: 1px solid rgba(0, 230, 195, 0.25);
+    border-radius: 18px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.contacto-card:hover {
+    transform: translateY(-7px);
+    border-color: #00e6c3;
+    box-shadow: 0 12px 35px rgba(0, 230, 195, 0.12);
+}
+
+.contacto-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    background: rgba(0, 230, 195, 0.12);
+    color: #00e6c3;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.contacto-card h3 {
+    color: #f8fafc;
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+
+.contacto-card p {
+    color: #aebdce;
+    font-size: 0.9rem;
+    margin: 0 0 18px;
+}
+
+.contacto-enlace {
+    color: #00e6c3;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS Y TABLETS */
+
+@media (max-width: 600px) {
+    .seccion-contacto {
+        padding: 65px 18px;
+    }
+
+    .contacto-tarjetas {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        gap: 18px;
+    }
+
+    .contacto-card {
+        min-height: 195px;
+    }
+
+    .contacto-encabezado p {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* =========================================
+   SOBRE MÍ - RAÚL LICUY
+========================================= */
+
+.seccion-sobre-mi {
+    padding: 90px 7%;
+}
+
+.sobre-mi-encabezado {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.sobre-mi-etiqueta {
+    color: var(--turquesa);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sobre-mi-encabezado h2 {
+    margin: 12px 0;
+    color: var(--blanco);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+}
+
+.sobre-mi-encabezado p {
+    color: var(--texto);
+}
+
+
+/* DISTRIBUCIÓN PROFESIONAL DE SOBRE MÍ */
+
+.sobre-mi-contenido {
+    max-width: 1450px;
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        0.95fr
+        1.15fr
+        1.35fr;
+
+    grid-template-areas:
+        "foto texto datos";
+
+    gap: 35px;
+
+    align-items: center;
+}
+
+/* FOTOGRAFÍA A LA IZQUIERDA */
+
+.sobre-mi-foto {
+    grid-area: foto;
+}
+
+/* PRESENTACIÓN EN EL CENTRO */
+
+.sobre-mi-texto {
+    grid-area: texto;
+    text-align: left;
+}
+
+/* TARJETAS A LA DERECHA */
+
+.sobre-mi-datos {
+    grid-area: datos;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+/* PRESENTACIÓN */
+
+.sobre-mi-texto {
+    text-align: left;
+}
+
+.sobre-mi-texto h3 {
+    color: var(--turquesa);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.sobre-mi-texto p {
+    color: var(--texto);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+/* TARJETAS PROFESIONALES */
+
+.sobre-mi-datos {
+    display: grid;
+    gap: 18px;
+}
+
+.sobre-mi-card {
+    padding: 23px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.sobre-mi-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--turquesa);
+}
+
+.sobre-mi-numero {
+    color: var(--turquesa);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sobre-mi-card h3 {
+    color: var(--blanco);
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+.sobre-mi-card p {
+    color: var(--texto);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.sobre-mi-card > span:last-child {
+    color: var(--turquesa);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+
+/* ADAPTACIÓN PARA TABLETS Y MÓVILES */
+
+@media (max-width: 800px) {
+
+    .sobre-mi-contenido {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "foto"
+            "texto"
+            "datos";
+
+        gap: 30px;
+    }
+
+    .sobre-mi-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-mi-foto img {
+        max-width: 300px;
+        height: 380px;
+    }
+
+    .sobre-mi-encabezado {
+        margin-bottom: 35px;
+    }
+
+}
+
+
+
+/* FOTOGRAFÍA PROFESIONAL DE RAÚL */
+
+.sobre-mi-foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sobre-mi-foto img {
+    width: 100%;
+    max-width: 340px;
+    height: 420px;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid var(--turquesa);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 214, 178, 0.15);
+}
+
+
+/* =========================================
+   AJUSTE VISUAL - SOBRE MÍ
+========================================= */
+
+.seccion-sobre-mi {
+    padding: 90px 5% 70px;
+}
+
+.sobre-mi-contenido {
+    max-width: 1450px;
+    grid-template-columns: 0.90fr 1.15fr 1.30fr;
+    gap: 32px;
+    align-items: center;
+}
+
+/* FOTO */
+
+.sobre-mi-foto img {
+    width: 100%;
+    max-width: 380px;
+    height: 500px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 24px;
+}
+
+/* PRESENTACIÓN */
+
+.sobre-mi-texto h3 {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.sobre-mi-texto p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* TARJETAS */
+
+.sobre-mi-card {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(19, 31, 47, 0.92);
+}
+
+/* TABLETS Y CELULARES */
+
+@media (max-width: 900px) {
+    .sobre-mi-contenido {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .sobre-mi-foto {
+        justify-content: center;
+    }
+
+    .sobre-mi-foto img {
+        max-width: 340px;
+        height: 430px;
+    }
+}
+
+
+/* =========================================
+   ESPECIALIDADES TECNOLÓGICAS
+========================================= */
+
+
+.sobre-mi-especialidades {
+    max-width: 1450px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+
+.especialidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 19px;
+    min-height: 50px;
+    border: 1px solid var(--turquesa);
+    border-radius: 40px;
+    background: rgba(0, 214, 178, 0.035);
+    transition: 0.3s ease;
+}
+
+.especialidad:hover {
+    background: rgba(0, 214, 178, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(0, 214, 178, 0.15);
+}
+
+.especialidad span {
+    color: var(--turquesa);
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+.especialidad p {
+    color: var(--blanco);
+    font-size: 0.9rem;
+    font-weight: 650;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .sobre-mi-especialidades {
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .especialidad {
+        padding: 10px 16px;
+    }
+}
+
